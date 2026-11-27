@@ -108,41 +108,80 @@ const PROJECTS = [
 const NEWS_ITEMS = [
   {
     group: 'world',
-    source: 'ArchDaily',
-    date: '2026',
-    title: 'World Architecture Festival 2026: объявлено лучшее здание года',
+    source: 'Dezeen',
+    date: '24 ноября 2026',
+    title: 'Эстетика тактильности и отказ от «цифрового глянца» в интерьерах',
     excerpt:
-      'На Всемирном фестивале архитектуры во Флориде главным проектом года стал кампус Prestige University в Индоре (Индия) от бюро Sanjay Puri Architects с каскадными террасами и пассивным охлаждением.',
-    url: 'https://www.archdaily.com'
+      'По аналитике Dezeen, в 2026 году дизайнеры уходят от стерильного минимализма и однотипных рендеров в пользу живых, шероховатых фактур — натурального камня, матового дерева, фактурной штукатурки и предметов с историей.',
+    url: 'https://www.dezeen.com/interiors/'
   },
   {
     group: 'world',
-    source: 'Dezeen',
-    date: '2026',
-    title: 'Завершение ключевых культурных строек и итоги премии Dezeen Awards',
+    source: 'Paris & Milan Design Week',
+    date: '18 ноября 2026',
+    title: 'Тренд «Cushcore», мягкая геометрия и возвращение лака',
     excerpt:
-      'Редакция Dezeen выделила главные общественные и жилые объекты года, сделав акцент на работе с контекстом, природным ландшафтом, термоматериалами и повторном использовании исторических зданий (adaptive reuse).',
-    url: 'https://www.dezeen.com'
-  },
-  {
-    group: 'russia',
-    source: 'Архи.ру',
-    date: '2026',
-    title: 'Выставка АРХ Москва, редевелопмент и международное признание',
-    excerpt:
-      'Российское архитектурное сообщество обсуждает манифест «Архитектура как индустрия», обновление исторического гаража Мельникова под Музей транспорта и присуждение премии European Prize for Architecture 2026.',
-    url: 'https://archi.ru'
+      'Европейские недели дизайна отмечают запрос на уют и «мягкую архитектуру» — обилие текстиля, пластичную мебель без жёстких углов, а также точечные акценты из глянцевых и лакированных поверхностей.',
+    url: 'https://www.archdaily.com/tag/interior-design'
   },
   {
     group: 'russia',
     source: 'Интерьер+Дизайн',
-    date: '2026',
-    title: 'Интеллектуальная роскошь, светлая неоклассика и биофильный дизайн',
+    date: '11 ноября 2026',
+    title: '«Курируемое спокойствие» и сложные природные оттенки вместо белого',
     excerpt:
-      'По обзорам журнала «Интерьер+Дизайн», в жилых и деловых интерьерах лидирует сдержанная архитектурная логика: натуральный камень и дерево, интегрированные системы хранения и живая зелень в офисных зонах.',
+      'Редакция «Интерьер+Дизайн» выделяет переход к спокойному «тихому люксу»: в палитре доминируют тёплые землистые, оливковые, терракотовые и сливочные оттенки, а также светлая неоклассика с продуманным хранением.',
     url: 'https://www.interior.ru'
+  },
+  {
+    group: 'russia',
+    source: 'INMYROOM & Российские СМИ',
+    date: '3 ноября 2026',
+    title: 'Невидимый умный дом, биофилия и гибридные кабинеты',
+    excerpt:
+      'Системы климат-контроля, скрытая вентиляция и сценарии освещения всё чаще растворяются в архитектуре стен, а в офисах и квартирах обязательным элементом становятся живая зелень и гибкие зоны для работы и переговоров.',
+    url: 'https://www.inmyroom.ru'
   }
 ];
+
+const SERVICES = {
+  residential: {
+    num: '01 · Дизайн интерьеров',
+    title: 'Жилые пространства',
+    lead:
+      'Проектируем квартиры и загородные дома, в которых продуманы эргономика, свет, хранение и атмосфера — от классических решений в светлых тонах до современного уютного минимализма.',
+    stages: [
+      'Обмеры помещения, брифинг и составление технического задания под образ жизни семьи.',
+      'Разработка 2–3 вариантов планировочного решения с расстановкой мебели и зонированием.',
+      'Стилевая концепция, подбор цветовой палитры, материалов и фотореалистичные 3D-визуализации.',
+      'Полный комплект рабочих чертежей для строителей (электрика, свет, сантехника, развёртки стен, раскладка полов и плитки).'
+    ],
+    deliverables: [
+      'Альбом рабочих чертежей и спецификация отделочных материалов',
+      'Ведомость мебели, светильников, сантехники и текстиля',
+      'Сопровождение на этапе ремонта и комплектации объекта'
+    ],
+    projectFilter: 'residential'
+  },
+  commercial: {
+    num: '02 · Дизайн интерьеров',
+    title: 'Офисы и кабинеты',
+    lead:
+      'Создаём представительские кабинеты руководителей, переговорные комнаты и рабочие пространства, которые формируют статус компании и поддерживают комфортную работу команды.',
+    stages: [
+      'Анализ бизнес-процессов, сценариев встреч и функционального зонирования офиса.',
+      'Планировочное решение с учётом акустики, освещённости рабочих мест и приватности.',
+      'Концепция с натуральным деревом, стеклянными витринами, фитозонами и фирменными акцентами.',
+      'Рабочая документация и подбор износостойких коммерческих материалов и мебели.'
+    ],
+    deliverables: [
+      'Проект переговорных, лаунж-зон и кабинетов руководителя',
+      'Сценарии архитектурного и трекового освещения',
+      'Комплектация офисной мебелью, арт-объектами и озеленением'
+    ],
+    projectFilter: 'commercial'
+  }
+};
 
 const STORAGE_KEY = 'svetly_dom_reviews_v1';
 
@@ -159,6 +198,13 @@ const modalCategory = document.getElementById('modalCategory');
 const modalDescription = document.getElementById('modalDescription');
 const modalGallery = document.getElementById('modalGallery');
 const modalClose = document.getElementById('modalClose');
+
+const serviceModal = document.getElementById('serviceModal');
+const serviceModalNum = document.getElementById('serviceModalNum');
+const serviceModalTitle = document.getElementById('serviceModalTitle');
+const serviceModalLead = document.getElementById('serviceModalLead');
+const serviceModalBody = document.getElementById('serviceModalBody');
+const serviceModalClose = document.getElementById('serviceModalClose');
 
 const lightbox = document.getElementById('lightbox');
 const lightboxImg = document.getElementById('lightboxImg');
@@ -253,7 +299,46 @@ function openProjectModal(projectId) {
 
 function closeProjectModal() {
   projectModal.hidden = true;
-  if (lightbox.hidden) {
+  if (lightbox.hidden && serviceModal.hidden) {
+    document.body.style.overflow = '';
+  }
+}
+
+function openServiceModal(serviceId) {
+  const service = SERVICES[serviceId];
+  if (!service) return;
+
+  serviceModalNum.textContent = service.num;
+  serviceModalTitle.textContent = service.title;
+  serviceModalLead.textContent = service.lead;
+  serviceModalBody.innerHTML = `
+    <div class="service-detail-block">
+      <h4>Этапы работы</h4>
+      <ol class="service-detail-list">
+        ${service.stages.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}
+      </ol>
+    </div>
+    <div class="service-detail-block">
+      <h4>Что входит в результат</h4>
+      <ul class="service-detail-list">
+        ${service.deliverables.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}
+      </ul>
+    </div>
+    <div class="service-modal-actions">
+      <button type="button" class="btn btn-primary" data-service-projects="${escapeHtml(service.projectFilter)}">
+        Смотреть проекты этого направления
+      </button>
+      <a href="#contacts" class="btn btn-outline" id="serviceToContacts">Обсудить проект</a>
+    </div>
+  `;
+
+  serviceModal.hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+
+function closeServiceModal() {
+  serviceModal.hidden = true;
+  if (lightbox.hidden && projectModal.hidden) {
     document.body.style.overflow = '';
   }
 }
@@ -413,6 +498,41 @@ document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight') openLightbox(activeLightboxIndex + 1);
   } else if (!projectModal.hidden && e.key === 'Escape') {
     closeProjectModal();
+  } else if (!serviceModal.hidden && e.key === 'Escape') {
+    closeServiceModal();
+  }
+});
+
+/* Interactive Design Service Cards */
+document.querySelectorAll('[data-service-id]').forEach((card) => {
+  card.addEventListener('click', () => openServiceModal(card.dataset.serviceId));
+  card.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openServiceModal(card.dataset.serviceId);
+    }
+  });
+});
+
+serviceModalClose.addEventListener('click', closeServiceModal);
+serviceModal.addEventListener('click', (e) => {
+  if (e.target === serviceModal) closeServiceModal();
+});
+
+serviceModalBody.addEventListener('click', (e) => {
+  const projBtn = e.target.closest('[data-service-projects]');
+  if (projBtn) {
+    const filter = projBtn.dataset.serviceProjects;
+    document.querySelectorAll('[data-filter]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.filter === filter);
+    });
+    renderProjects(filter);
+    closeServiceModal();
+    document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' });
+    return;
+  }
+  if (e.target.closest('#serviceToContacts')) {
+    closeServiceModal();
   }
 });
 

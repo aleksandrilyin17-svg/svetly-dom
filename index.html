@@ -65,20 +65,6 @@
             <a href="#gallery" class="btn btn-primary">Смотреть проекты</a>
             <a href="#reviews" class="btn btn-outline">Оставить отзыв</a>
           </div>
-          <div class="hero-metrics">
-            <div class="metric">
-              <span class="metric-num" id="projectCountMetric">4</span>
-              <span class="metric-label">актуальных проекта</span>
-            </div>
-            <div class="metric">
-              <span class="metric-num" id="photoCountMetric">16</span>
-              <span class="metric-label">визуализаций и интерьеров</span>
-            </div>
-            <div class="metric">
-              <span class="metric-num">100%</span>
-              <span class="metric-label">авторский подход</span>
-            </div>
-          </div>
         </div>
 
         <div class="hero-showcase">
@@ -143,48 +129,41 @@
         </div>
 
         <div class="services-grid">
-          <article class="service-card">
+          <article class="service-card" data-service-id="residential" tabindex="0" role="button" aria-label="Подробнее об услуге Жилые пространства">
             <span class="service-num">01</span>
             <h3>Жилые пространства</h3>
             <p>
               Квартиры и загородные дома, где эстетика сочетается с повседневным комфортом:
               эргономичные кухни-гостиные, спокойные спальни, продуманные ванные и системы хранения.
             </p>
+            <span class="service-more">Подробнее &rarr;</span>
           </article>
 
-          <article class="service-card">
+          <article class="service-card" data-service-id="commercial" tabindex="0" role="button" aria-label="Подробнее об услуге Офисы и кабинеты">
             <span class="service-num">02</span>
             <h3>Офисы и кабинеты</h3>
             <p>
               Представительские кабинеты руководителей, переговорные комнаты и рабочие зоны
               с выверенной акустикой, сценариями освещения и статусными натуральными материалами.
             </p>
-          </article>
-
-          <article class="service-card">
-            <span class="service-num">03</span>
-            <h3>Концепция и комплектация</h3>
-            <p>
-              Разработка стилевой концепции, цветовая палитра, подбор отделочных материалов,
-              мебели, текстиля, авторских светильников и арт-объектов.
-            </p>
+            <span class="service-more">Подробнее &rarr;</span>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Новости архитектуры (популярные СМИ) -->
+    <!-- Новости дизайна и интерьеров (популярные СМИ) -->
     <section class="section" id="news">
       <div class="container">
         <div class="section-head">
           <div>
             <p class="eyebrow">Мировые и российские СМИ</p>
-            <h2>Новости архитектуры и дизайна</h2>
+            <h2>Новости дизайна и интерьеров</h2>
           </div>
           <div class="filter-tabs" role="tablist" aria-label="Фильтр новостей">
             <button class="filter-btn active" data-news-filter="all" type="button">Все СМИ</button>
-            <button class="filter-btn" data-news-filter="world" type="button">ArchDaily &amp; Dezeen</button>
-            <button class="filter-btn" data-news-filter="russia" type="button">Архи.ру &amp; Интерьер+Дизайн</button>
+            <button class="filter-btn" data-news-filter="world" type="button">Dezeen &amp; Мировые СМИ</button>
+            <button class="filter-btn" data-news-filter="russia" type="button">Интерьер+Дизайн &amp; Российские СМИ</button>
           </div>
         </div>
 
@@ -278,7 +257,7 @@
               </li>
               <li>
                 <span class="detail-label">E-mail</span>
-                <span class="detail-value">studio@svetlydom.ru</span>
+                <span class="detail-value"><a href="mailto:svetldom@yandex.ru">svetldom@yandex.ru</a></span>
               </li>
               <li>
                 <span class="detail-label">Формат работы</span>
@@ -334,6 +313,19 @@
         <p id="modalDescription"></p>
       </div>
       <div class="modal-gallery" id="modalGallery"></div>
+    </div>
+  </div>
+
+  <!-- Модальное окно раздела «Дизайн интерьеров» -->
+  <div class="modal-backdrop" id="serviceModal" hidden>
+    <div class="modal-dialog service-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="serviceModalTitle">
+      <button class="modal-close" id="serviceModalClose" type="button" aria-label="Закрыть окно">&times;</button>
+      <div class="modal-header">
+        <span class="modal-category" id="serviceModalNum"></span>
+        <h2 id="serviceModalTitle"></h2>
+        <p id="serviceModalLead"></p>
+      </div>
+      <div class="service-modal-body" id="serviceModalBody"></div>
     </div>
   </div>
 
