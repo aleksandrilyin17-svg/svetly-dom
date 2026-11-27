@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Дизайн студия «Светлый Дом» — Гусева Светлана</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="header-inner header-wide">
+      <a href="#home" class="brand" aria-label="Дизайн студия Светлый Дом">
+        <span class="brand-emblem">
+          <img src="logo.png" alt="Логотип дизайн студии Светлый Дом" class="brand-logo-img" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-subtitle">Дизайн студия</span>
+          <span class="brand-title">Светлый Дом</span>
+        </span>
+      </a>
+
+      <span class="header-rule" aria-hidden="true"></span>
+
+      <div class="header-person">
+        <span class="person-name">Гусева Светлана</span>
+      </div>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Открыть меню" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <nav class="site-nav" id="siteNav" aria-label="Основная навигация">
+      <div class="container nav-inner">
+        <a href="#home" class="nav-link active">Главная</a>
+        <a href="#gallery" class="nav-link">Галерея</a>
+        <a href="#design" class="nav-link">Дизайн</a>
+        <a href="#news" class="nav-link">Новости</a>
+        <a href="#reviews" class="nav-link">Отзывы</a>
+        <a href="#contacts" class="nav-link">Контакты</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Главная -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Дизайн студия «Светлый Дом»</p>
+          <h1>Пространства, наполненные светом, гармонией и смыслом</h1>
+          <p class="hero-lead">
+            Создаём продуманные интерьеры для жизни и бизнеса — от камерной светлой неоклассики
+            до выразительных современных офисов и переговорных пространств.
+          </p>
+          <div class="hero-actions">
+            <a href="#gallery" class="btn btn-primary">Смотреть проекты</a>
+            <a href="#reviews" class="btn btn-outline">Оставить отзыв</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric">
+              <span class="metric-num" id="projectCountMetric">4</span>
+              <span class="metric-label">актуальных проекта</span>
+            </div>
+            <div class="metric">
+              <span class="metric-num" id="photoCountMetric">16</span>
+              <span class="metric-label">визуализаций и интерьеров</span>
+            </div>
+            <div class="metric">
+              <span class="metric-num">100%</span>
+              <span class="metric-label">авторский подход</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-showcase">
+          <div class="showcase-main">
+            <img
+              src="clipboard_2026-11-28_02-08%20(2).png"
+              alt="Светлая гостиная и столовая дизайн студии Светлый Дом"
+              loading="eager"
+            />
+          </div>
+          <div class="showcase-secondary">
+            <img
+              src="clipboard_2026-11-28_02-13.png"
+              alt="Современный представительский офис с зелёной зоной"
+              loading="eager"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Галерея (Актуальные проекты) -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Портфолио</p>
+            <h2>Актуальные проекты</h2>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="Фильтр проектов">
+            <button class="filter-btn active" data-filter="all" type="button">Все проекты</button>
+            <button class="filter-btn" data-filter="residential" type="button">Жилые интерьеры</button>
+            <button class="filter-btn" data-filter="commercial" type="button">Офисы и кабинеты</button>
+          </div>
+        </div>
+
+        <div class="projects-layout">
+          <div class="projects-grid" id="projectsGrid"></div>
+
+          <aside class="projects-sidebar" aria-label="Быстрый список проектов">
+            <h3 class="sidebar-title">Проекты студии</h3>
+            <ul class="sidebar-list" id="projectsSidebarList"></ul>
+            <div class="sidebar-note">
+              Нажмите на любой проект, чтобы открыть полную серию фотографий и детальное описание.
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Дизайн -->
+    <section class="section section-tinted" id="design">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Направление работы</p>
+            <h2>Дизайн интерьеров</h2>
+          </div>
+          <p class="section-desc">
+            Полный цикл работы над интерьером: от планировочного решения и 3D-визуализаций до подбора материалов, мебели и освещения.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <span class="service-num">01</span>
+            <h3>Жилые пространства</h3>
+            <p>
+              Квартиры и загородные дома, где эстетика сочетается с повседневным комфортом:
+              эргономичные кухни-гостиные, спокойные спальни, продуманные ванные и системы хранения.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <span class="service-num">02</span>
+            <h3>Офисы и кабинеты</h3>
+            <p>
+              Представительские кабинеты руководителей, переговорные комнаты и рабочие зоны
+              с выверенной акустикой, сценариями освещения и статусными натуральными материалами.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <span class="service-num">03</span>
+            <h3>Концепция и комплектация</h3>
+            <p>
+              Разработка стилевой концепции, цветовая палитра, подбор отделочных материалов,
+              мебели, текстиля, авторских светильников и арт-объектов.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Новости архитектуры (популярные СМИ) -->
+    <section class="section" id="news">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Мировые и российские СМИ</p>
+            <h2>Новости архитектуры и дизайна</h2>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="Фильтр новостей">
+            <button class="filter-btn active" data-news-filter="all" type="button">Все СМИ</button>
+            <button class="filter-btn" data-news-filter="world" type="button">ArchDaily &amp; Dezeen</button>
+            <button class="filter-btn" data-news-filter="russia" type="button">Архи.ру &amp; Интерьер+Дизайн</button>
+          </div>
+        </div>
+
+        <div class="news-grid" id="newsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section class="section section-tinted" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Обратная связь</p>
+            <h2>Отзывы клиентов</h2>
+          </div>
+          <span class="reviews-badge" id="reviewsCountBadge">Отзывов пока нет</span>
+        </div>
+
+        <div class="reviews-layout">
+          <div class="reviews-list-wrap">
+            <div class="reviews-empty" id="reviewsEmptyState">
+              <div class="empty-icon" aria-hidden="true">✦</div>
+              <h3>Здесь пока нет отзывов</h3>
+              <p>
+                Этот раздел открыт для ваших впечатлений. Если вы уже работали с дизайн студией
+                «Светлый Дом» и Светланой Гусевой, оставьте первый отзыв с помощью формы справа.
+              </p>
+            </div>
+            <div class="reviews-list" id="reviewsList"></div>
+          </div>
+
+          <form class="review-form" id="reviewForm" novalidate>
+            <h3>Оставить отзыв</h3>
+            <p class="form-hint">Ваш отзыв сразу появится на странице.</p>
+
+            <div class="field">
+              <label for="reviewAuthor">Ваше имя *</label>
+              <input type="text" id="reviewAuthor" name="author" placeholder="Например, Анна" required />
+            </div>
+
+            <div class="field">
+              <label for="reviewProject">Проект или тип помещения</label>
+              <input type="text" id="reviewProject" name="project" placeholder="Например, дизайн квартиры / офиса" />
+            </div>
+
+            <div class="field">
+              <label>Оценка *</label>
+              <div class="star-rating" id="starRating" role="radiogroup" aria-label="Оценка от 1 до 5">
+                <button type="button" class="star-btn active" data-value="5" aria-label="5 звёзд">★</button>
+                <button type="button" class="star-btn active" data-value="4" aria-label="4 звезды">★</button>
+                <button type="button" class="star-btn active" data-value="3" aria-label="3 звезды">★</button>
+                <button type="button" class="star-btn active" data-value="2" aria-label="2 звезды">★</button>
+                <button type="button" class="star-btn active" data-value="1" aria-label="1 звезда">★</button>
+              </div>
+              <input type="hidden" id="reviewRating" value="5" />
+            </div>
+
+            <div class="field">
+              <label for="reviewText">Текст отзыва *</label>
+              <textarea
+                id="reviewText"
+                name="text"
+                rows="4"
+                placeholder="Поделитесь впечатлениями о проекте, сроках и результате..."
+                required
+              ></textarea>
+            </div>
+
+            <p class="form-error" id="reviewError" role="alert"></p>
+            <button type="submit" class="btn btn-primary btn-full">Опубликовать отзыв</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Контакты -->
+    <section class="section" id="contacts">
+      <div class="container">
+        <div class="contacts-card">
+          <div class="contacts-info">
+            <p class="eyebrow">Связаться со студией</p>
+            <h2>Дизайн студия «Светлый Дом»</h2>
+            <p class="contacts-person">Гусева Светлана</p>
+            <p class="contacts-desc">
+              Обсудить будущий дизайн-проект жилого интерьера или офисного пространства можно на личной консультации или онлайн.
+            </p>
+            <ul class="contact-details">
+              <li>
+                <span class="detail-label">Телефон</span>
+                <span class="detail-value">+7 (___) ___-__-__</span>
+              </li>
+              <li>
+                <span class="detail-label">E-mail</span>
+                <span class="detail-value">studio@svetlydom.ru</span>
+              </li>
+              <li>
+                <span class="detail-label">Формат работы</span>
+                <span class="detail-value">По предварительной записи</span>
+              </li>
+            </ul>
+          </div>
+
+          <form class="contact-form" id="contactForm" novalidate>
+            <h3>Заявка на консультацию</h3>
+            <div class="field">
+              <label for="contactName">Имя *</label>
+              <input type="text" id="contactName" placeholder="Как к вам обращаться" required />
+            </div>
+            <div class="field">
+              <label for="contactPhone">Телефон или мессенджер *</label>
+              <input type="text" id="contactPhone" placeholder="+7 ..." required />
+            </div>
+            <div class="field">
+              <label for="contactMessage">Комментарий</label>
+              <textarea id="contactMessage" rows="3" placeholder="Кратко расскажите о вашем объекте и задачах"></textarea>
+            </div>
+            <p class="form-status" id="contactStatus" role="status"></p>
+            <button type="submit" class="btn btn-primary btn-full">Отправить заявку</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Дизайн студия «Светлый Дом»</strong> — Гусева Светлана
+      </div>
+      <div class="footer-links">
+        <a href="#gallery">Галерея</a>
+        <a href="#design">Дизайн</a>
+        <a href="#news">Новости</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно проекта -->
+  <div class="modal-backdrop" id="projectModal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Закрыть окно">&times;</button>
+      <div class="modal-header">
+        <span class="modal-category" id="modalCategory"></span>
+        <h2 id="modalTitle"></h2>
+        <p id="modalDescription"></p>
+      </div>
+      <div class="modal-gallery" id="modalGallery"></div>
+    </div>
+  </div>
+
+  <!-- Полноэкранный просмотр фото (Lightbox) -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Закрыть просмотр">&times;</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="Предыдущее фото">&#10094;</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="Следующее фото">&#10095;</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
