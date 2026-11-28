@@ -2,10 +2,8 @@ const PROJECTS = [
   {
     id: 'svetlaya-neoklassika',
     category: 'residential',
-    categoryLabel: 'Жилой интерьер',
+    categoryLabel: 'Жилые интерьеры',
     title: 'Светлая неоклассика',
-    summary:
-      'Просторный жилой интерьер в оттенках тёплого камня и белого дерева: объединённая кухня-гостиная, спальня в духе прованса, прихожая с резной консолью и ванная с травертином.',
     photos: [
       {
         src: 'clipboard_2026-11-28_02-08 (2).png',
@@ -46,8 +44,6 @@ const PROJECTS = [
     category: 'commercial',
     categoryLabel: 'Общественные пространства',
     title: 'Деловой стиль и тёплый орех',
-    summary:
-      'Современное офисное пространство с отделкой панелями из ореха, стеклянными витринами для документации, трековым освещением, кабинетом руководителя и переговорной.',
     photos: [
       {
         src: 'clipboard_2026-11-28_02-11 (1).png',
@@ -72,8 +68,6 @@ const PROJECTS = [
     category: 'commercial',
     categoryLabel: 'Общественные пространства',
     title: 'Представительский кабинет с фитозоной',
-    summary:
-      'Светлый кабинет руководителя, совмещённый с переговорной и лаунж-зоной за вертикальными перегородками с живой зеленью и ярким художественным акцентом.',
     photos: [
       {
         src: 'clipboard_2026-11-28_02-13.png',
@@ -90,8 +84,6 @@ const PROJECTS = [
     category: 'commercial',
     categoryLabel: 'Общественные пространства',
     title: 'Эко-офис и конференц-зал с картой города',
-    summary:
-      'Конференц-зал и рабочее пространство в природной оливково-древесной гамме: паркет «ёлочка», акустические панели и подсвеченная карта города во всю стену.',
     photos: [
       {
         src: 'clipboard_2026-11-28_02-14.png',
@@ -184,13 +176,11 @@ const SERVICES = {
 };
 
 const projectsGrid = document.getElementById('projectsGrid');
-const projectsSidebarList = document.getElementById('projectsSidebarList');
 const newsGrid = document.getElementById('newsGrid');
 
 const projectModal = document.getElementById('projectModal');
 const modalTitle = document.getElementById('modalTitle');
 const modalCategory = document.getElementById('modalCategory');
-const modalDescription = document.getElementById('modalDescription');
 const modalGallery = document.getElementById('modalGallery');
 const modalClose = document.getElementById('modalClose');
 
@@ -208,6 +198,13 @@ const lightboxClose = document.getElementById('lightboxClose');
 const lightboxPrev = document.getElementById('lightboxPrev');
 const lightboxNext = document.getElementById('lightboxNext');
 
+const navToggle = document.getElementById('navToggle');
+const siteNav = document.getElementById('siteNav');
+const navDrawerBackdrop = document.getElementById('navDrawerBackdrop');
+const contactPopoverBtn = document.getElementById('contactPopoverBtn');
+const contactPopover = document.getElementById('contactPopover');
+const scrollTopBtn = document.getElementById('scrollTopBtn');
+
 let activeProjectPhotos = [];
 let activeLightboxIndex = 0;
 
@@ -224,7 +221,14 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
-/* Render Projects */
+function setProjectFilter(filter = 'all') {
+  document.querySelectorAll('[data-filter]').forEach((b) => {
+    b.classList.toggle('active', b.dataset.filter === filter);
+  });
+  renderProjects(filter);
+}
+
+/* Render Projects (without descriptions) */
 function renderProjects(filter = 'all') {
   const list = filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
 
@@ -254,17 +258,6 @@ function renderProjects(filter = 'all') {
       `;
     })
     .join('');
-
-  projectsSidebarList.innerHTML = PROJECTS.map(
-    (project) => `
-      <li>
-        <button type="button" data-project-id="${project.id}">
-          ${escapeHtml(project.title)}
-          <span>${project.photos.length}</span>
-        </button>
-      </li>
-    `
-  ).join('');
 }
 
 function openProjectModal(projectId) {
@@ -274,7 +267,6 @@ function openProjectModal(projectId) {
   activeProjectPhotos = project.photos;
   modalCategory.textContent = project.categoryLabel;
   modalTitle.textContent = project.title;
-  modalDescription.textContent = '';
 
   modalGallery.innerHTML = project.photos
     .map(
@@ -350,7 +342,7 @@ function openLightbox(index) {
 
 function closeLightbox() {
   lightbox.hidden = true;
-  if (projectModal.hidden) {
+  if (projectModal.hidden && serviceModal.hidden) {
     document.body.style.overflow = '';
   }
 }
@@ -377,13 +369,44 @@ function renderNews(group = 'all') {
     .join('');
 }
 
-/* Event Bindings */
+/* Left Slide-out Drawer & Contact Popover */
+function toggleDrawer(force) {
+  const shouldOpen = typeof force === 'boolean' ? force : siteNav.hidden;
+  siteNav.hidden = !shouldOpen;
+  navDrawerBackdrop.hidden = !shouldOpen;
+  navToggle.classList.toggle('is-open', shouldOpen);
+  navToggle.setAttribute('aria-expanded', String(shouldOpen));
+}
+
+navToggle.addEventListener('click', () => toggleDrawer());
+navDrawerBackdrop.addEventListener('click', () => toggleDrawer(false));
+
+contactPopoverBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  const nextHidden = !contactPopover.hidden;
+  contactPopover.hidden = nextHidden;
+  contactPopoverBtn.setAttribute('aria-expanded', String(!nextHidden));
+});
+
+document.addEventListener('click', (e) => {
+  if (!contactPopover.hidden && !e.target.closest('.c-menu')) {
+    contactPopover.hidden = true;
+    contactPopoverBtn.setAttribute('aria-expanded', 'false');
+  }
+});
+
+document.getElementById('popoverToContacts').addEventListener('click', () => {
+  contactPopover.hidden = true;
+  contactPopoverBtn.setAttribute('aria-expanded', 'false');
+});
+
+/* Filters & Split Section Jumps */
 document.querySelectorAll('[data-filter]').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('[data-filter]').forEach((b) => b.classList.remove('active'));
-    btn.classList.add('active');
-    renderProjects(btn.dataset.filter);
-  });
+  btn.addEventListener('click', () => setProjectFilter(btn.dataset.filter));
+});
+
+document.querySelectorAll('[data-jump-filter]').forEach((link) => {
+  link.addEventListener('click', () => setProjectFilter(link.dataset.jumpFilter));
 });
 
 document.querySelectorAll('[data-news-filter]').forEach((btn) => {
@@ -407,11 +430,6 @@ projectsGrid.addEventListener('keydown', (e) => {
       openProjectModal(card.dataset.projectId);
     }
   }
-});
-
-projectsSidebarList.addEventListener('click', (e) => {
-  const btn = e.target.closest('[data-project-id]');
-  if (btn) openProjectModal(btn.dataset.projectId);
 });
 
 modalGallery.addEventListener('click', (e) => {
@@ -440,6 +458,8 @@ document.addEventListener('keydown', (e) => {
     closeProjectModal();
   } else if (!serviceModal.hidden && e.key === 'Escape') {
     closeServiceModal();
+  } else if (!siteNav.hidden && e.key === 'Escape') {
+    toggleDrawer(false);
   }
 });
 
@@ -462,11 +482,7 @@ serviceModal.addEventListener('click', (e) => {
 serviceModalBody.addEventListener('click', (e) => {
   const projBtn = e.target.closest('[data-service-projects]');
   if (projBtn) {
-    const filter = projBtn.dataset.serviceProjects;
-    document.querySelectorAll('[data-filter]').forEach((b) => {
-      b.classList.toggle('active', b.dataset.filter === filter);
-    });
-    renderProjects(filter);
+    setProjectFilter(projBtn.dataset.serviceProjects);
     closeServiceModal();
     document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' });
     return;
@@ -474,6 +490,22 @@ serviceModalBody.addEventListener('click', (e) => {
   if (e.target.closest('#serviceToContacts')) {
     closeServiceModal();
   }
+});
+
+/* Navigation active highlight */
+document.querySelectorAll('.dock-link, .drawer-link').forEach((link) => {
+  link.addEventListener('click', () => {
+    const href = link.getAttribute('href');
+    document.querySelectorAll('.dock-link, .drawer-link').forEach((item) => {
+      item.classList.toggle('active', item.getAttribute('href') === href);
+    });
+    toggleDrawer(false);
+  });
+});
+
+/* Scroll-to-top button visibility */
+window.addEventListener('scroll', () => {
+  scrollTopBtn.hidden = window.scrollY < 420;
 });
 
 /* Contact form */
@@ -490,26 +522,8 @@ contactForm.addEventListener('submit', (e) => {
     return;
   }
 
-  contactStatus.textContent = `Спасибо, ${name}! Заявка сформирована (для отправки на сервер подключите обработчик формы).`;
+  contactStatus.textContent = `Спасибо, ${name}! Заявка сформирована. Мы свяжемся с вами по указанному контакту.`;
   contactForm.reset();
-});
-
-/* Mobile nav + active link highlight */
-const navToggle = document.getElementById('navToggle');
-const siteNav = document.getElementById('siteNav');
-
-navToggle.addEventListener('click', () => {
-  const isOpen = siteNav.classList.toggle('open');
-  navToggle.setAttribute('aria-expanded', String(isOpen));
-});
-
-siteNav.querySelectorAll('.nav-link').forEach((link) => {
-  link.addEventListener('click', () => {
-    siteNav.querySelectorAll('.nav-link').forEach((l) => l.classList.remove('active'));
-    link.classList.add('active');
-    siteNav.classList.remove('open');
-    navToggle.setAttribute('aria-expanded', 'false');
-  });
 });
 
 /* Initial render */

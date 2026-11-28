@@ -7,82 +7,154 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="site-header" id="top">
-    <div class="header-inner header-wide">
-      <a href="#home" class="brand" aria-label="Дизайн студия Светлый Дом">
-        <span class="brand-emblem">
-          <img src="logo.png" alt="Логотип дизайн студии Светлый Дом" class="brand-logo-img" />
-        </span>
-        <span class="brand-text">
-          <span class="brand-subtitle">Дизайн студия</span>
-          <span class="brand-title">Светлый Дом</span>
-        </span>
-      </a>
+  <!-- Фиксированная шапка в стиле Fedorova Architects -->
+  <header class="page-header" id="top">
+    <div class="page-header__wrapper">
+      <div class="page-header__bar">
+        <button
+          class="hamburger"
+          id="navToggle"
+          type="button"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
 
-      <span class="header-rule" aria-hidden="true"></span>
+        <a href="#home" class="brand" aria-label="Дизайн студия Светлый Дом">
+          <img src="logo.png" alt="Логотип Светлый Дом" class="brand-logo-img" />
+          <span class="brand-wordmark">
+            <span class="brand-subtitle">ДИЗАЙН СТУДИЯ</span>
+            <span class="brand-title">СВЕТЛЫЙ ДОМ</span>
+          </span>
+        </a>
 
-      <div class="header-person">
-        <span class="person-name">Гусева Светлана</span>
+        <div class="header-right">
+          <span class="person-name">ГУСЕВА СВЕТЛАНА</span>
+          <div class="c-menu">
+            <button
+              class="c-menu__btn"
+              id="contactPopoverBtn"
+              type="button"
+              aria-label="Быстрые контакты"
+              aria-expanded="false"
+            >
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+            </button>
+            <div class="c-menu__dropdown" id="contactPopover" hidden>
+              <a href="tel:+79222092228" title="Позвонить">+7 922 209 22 28</a>
+              <a href="mailto:svetldom@yandex.ru" title="Написать на почту">svetldom@yandex.ru</a>
+              <a href="#contacts" class="c-menu__cta" id="popoverToContacts">Связаться</a>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="Открыть меню" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <!-- Растянутый верхний док навигации -->
+      <nav class="top-dock" aria-label="Основная навигация">
+        <a href="#home" class="dock-link active">Главная</a>
+        <a href="#gallery" class="dock-link">Галерея</a>
+        <a href="#design" class="dock-link">Дизайн</a>
+        <a href="#news" class="dock-link">Новости</a>
+        <a href="#contacts" class="dock-link">Контакты</a>
+      </nav>
     </div>
 
-    <nav class="site-nav" id="siteNav" aria-label="Основная навигация">
-      <div class="header-wide nav-inner">
-        <a href="#home" class="nav-link active">Главная</a>
-        <a href="#gallery" class="nav-link">Галерея</a>
-        <a href="#design" class="nav-link">Дизайн</a>
-        <a href="#news" class="nav-link">Новости</a>
-        <a href="#contacts" class="nav-link">Контакты</a>
+    <!-- Выдвижное боковое меню как на fedorova.ru -->
+    <div class="nav-drawer-backdrop" id="navDrawerBackdrop" hidden></div>
+    <nav class="nav-drawer" id="siteNav" aria-label="Меню студии" hidden>
+      <ul class="nav-drawer__list">
+        <li><a href="#home" class="drawer-link active">Главная</a></li>
+        <li><a href="#gallery" class="drawer-link">Актуальные проекты</a></li>
+        <li><a href="#design" class="drawer-link">Дизайн интерьеров</a></li>
+        <li><a href="#news" class="drawer-link">Новости дизайна и интерьеров</a></li>
+        <li><a href="#contacts" class="drawer-link">Контакты</a></li>
+      </ul>
+      <div class="nav-drawer__footer">
+        <a href="tel:+79222092228">+7 922 209 22 28</a>
+        <a href="mailto:svetldom@yandex.ru">svetldom@yandex.ru</a>
       </div>
     </nav>
   </header>
 
   <main>
-    <!-- Главная -->
+    <!-- 1. Полноэкранный Hero (в стиле fedorova.ru) -->
     <section class="hero" id="home">
-      <div class="header-wide">
-        <div class="hero-banner">
-          <img
-            class="hero-banner-img"
-            src="clipboard_2026-11-28_02-08%20(2).png"
-            alt="Светлый интерьер гостиной и столовой дизайн студии Светлый Дом"
-            loading="eager"
-          />
-          <div class="hero-banner-overlay" aria-hidden="true"></div>
-          <div class="hero-content">
-            <p class="eyebrow">Дизайн студия «Светлый Дом»</p>
-            <h1>Пространства, наполненные <em>светом</em>, гармонией и смыслом</h1>
-            <p class="hero-lead">
-              Создаём продуманные интерьеры для жизни и бизнеса — от камерной светлой неоклассики
-              до выразительных современных офисов и переговорных пространств.
-            </p>
-            <div class="hero-actions">
-              <a href="#gallery" class="btn btn-primary">Смотреть проекты <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </div>
-        </div>
+      <img
+        class="hero__img"
+        src="clipboard_2026-11-28_02-08%20(2).png"
+        alt="Светлый интерьер гостиной и столовой — Дизайн студия Светлый Дом"
+        loading="eager"
+      />
+      <div class="hero__scrim" aria-hidden="true"></div>
+      <div class="hero__caption">
+        <p class="hero__eyebrow">Дизайн студия «Светлый Дом»</p>
+        <h1 class="hero__title">Пространства для жизни и работы</h1>
+      </div>
+      <a href="#directions" class="hero__scroll" aria-label="Прокрутить вниз">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- 2. Полновысотный сплит направлений (3 колонки с белыми зазорами 4px) -->
+    <section class="g-grid-sections" id="directions" aria-label="Направления студии">
+      <a href="#gallery" class="split-card" data-jump-filter="residential">
+        <img src="clipboard_2026-11-28_02-07%20(3).png" alt="Жилые интерьеры" loading="eager" />
+        <div class="split-card__overlay"></div>
+        <span class="split-card__title">Жилые интерьеры</span>
+      </a>
+      <a href="#gallery" class="split-card" data-jump-filter="commercial">
+        <img src="clipboard_2026-11-28_02-13.png" alt="Общественные пространства" loading="eager" />
+        <div class="split-card__overlay"></div>
+        <span class="split-card__title">Общественные пространства</span>
+      </a>
+      <a href="#design" class="split-card">
+        <img src="clipboard_2026-11-28_02-06.png" alt="Дизайн интерьеров" loading="eager" />
+        <div class="split-card__overlay"></div>
+        <span class="split-card__title">Дизайн интерьеров</span>
+      </a>
+    </section>
+
+    <!-- 3. Имиджевый баннер + Бежевая секция-манифест (#f7f4f0) -->
+    <section class="banner-full">
+      <img src="clipboard_2026-11-28_02-14.png" alt="Конференц-зал с панно в виде карты города" loading="lazy" />
+      <div class="banner-full__overlay"></div>
+      <div class="banner-full__content">
+        <h2 class="banner-full__title">Эстетика в каждой детали</h2>
+        <p class="banner-full__subtitle">Индивидуальное проектирование жилых и общественных пространств</p>
       </div>
     </section>
 
-    <!-- Галерея (Актуальные проекты) -->
-    <section class="section" id="gallery">
+    <section class="section-quote" aria-label="Подход студии">
+      <div class="container quote-inner">
+        <svg class="quote-mark" viewBox="0 0 38 28" width="38" height="28" fill="none" aria-hidden="true">
+          <path d="M0 28V16.4C0 7.1 5.1 1.6 14.5 0l1.4 3.5C10.5 4.9 7.8 8.3 7.4 13.4H15V28H0Zm22 0V16.4C22 7.1 27.1 1.6 36.5 0l1.4 3.5C32.5 4.9 29.8 8.3 29.4 13.4H37V28H22Z" fill="#000"/>
+        </svg>
+        <blockquote class="quote-text">
+          Мы создаём интерьеры, в которых свет, пропорции и натуральные материалы работают
+          на спокойствие и комфорт человека — без лишнего визуального шума и случайных деталей.
+        </blockquote>
+        <div class="quote-author">Гусева Светлана</div>
+      </div>
+    </section>
+
+    <!-- 4. Актуальные проекты (без описаний, минималистичная сетка с зумом) -->
+    <section class="section-block" id="gallery">
       <div class="container">
         <div class="section-head">
           <div>
             <p class="eyebrow">Портфолио</p>
-            <h2>Актуальные проекты</h2>
+            <h2 class="section-title">Актуальные проекты</h2>
           </div>
           <div class="filter-tabs" role="tablist" aria-label="Фильтр проектов">
             <button class="filter-btn active" data-filter="all" type="button">Все проекты</button>
@@ -91,64 +163,64 @@
           </div>
         </div>
 
-        <div class="projects-layout">
-          <div class="projects-grid" id="projectsGrid"></div>
-
-          <aside class="projects-sidebar" aria-label="Быстрый список проектов">
-            <h3 class="sidebar-title">Проекты студии</h3>
-            <ul class="sidebar-list" id="projectsSidebarList"></ul>
-            <div class="sidebar-note">
-              Нажмите на любой проект, чтобы открыть полную серию фотографий и детальное описание.
-            </div>
-          </aside>
-        </div>
+        <div class="projects-grid" id="projectsGrid"></div>
       </div>
     </section>
 
-    <!-- Дизайн -->
-    <section class="section section-tinted" id="design">
+    <!-- 5. Дизайн интерьеров (2 кликабельные карточки без пункта 03) -->
+    <section class="section-block section-block--beige" id="design">
       <div class="container">
         <div class="section-head">
           <div>
             <p class="eyebrow">Направление работы</p>
-            <h2>Дизайн интерьеров</h2>
+            <h2 class="section-title">Дизайн интерьеров</h2>
           </div>
           <p class="section-desc">
-            Полный цикл работы над интерьером: от планировочного решения и 3D-визуализаций до подбора материалов, мебели и освещения.
+            Нажмите на интересующее направление, чтобы открыть подробный состав этапов и результата.
           </p>
         </div>
 
         <div class="services-grid">
           <article class="service-card" data-service-id="residential" tabindex="0" role="button" aria-label="Подробнее об услуге Жилые пространства">
-            <span class="service-num">01</span>
-            <h3>Жилые пространства</h3>
-            <p>
-              Квартиры и загородные дома, где эстетика сочетается с повседневным комфортом:
-              эргономичные кухни-гостиные, спокойные спальни, продуманные ванные и системы хранения.
-            </p>
-            <span class="service-more">Подробнее &rarr;</span>
+            <div class="service-card__media">
+              <img src="clipboard_2026-11-28_02-07%20(2).png" alt="Жилые пространства" loading="lazy" />
+            </div>
+            <div class="service-card__body">
+              <span class="service-num">01</span>
+              <h3>Жилые пространства</h3>
+              <p>
+                Квартиры и загородные дома, где эстетика сочетается с повседневным комфортом:
+                эргономичные кухни-гостиные, спокойные спальни, продуманные ванные и системы хранения.
+              </p>
+              <span class="service-more">Подробнее &rarr;</span>
+            </div>
           </article>
 
           <article class="service-card" data-service-id="commercial" tabindex="0" role="button" aria-label="Подробнее об услуге Офисы и кабинеты">
-            <span class="service-num">02</span>
-            <h3>Офисы и кабинеты</h3>
-            <p>
-              Представительские кабинеты руководителей, переговорные комнаты и рабочие зоны
-              с выверенной акустикой, сценариями освещения и статусными натуральными материалами.
-            </p>
-            <span class="service-more">Подробнее &rarr;</span>
+            <div class="service-card__media">
+              <img src="clipboard_2026-11-28_02-11%20(1).png" alt="Офисы и кабинеты" loading="lazy" />
+            </div>
+            <div class="service-card__body">
+              <span class="service-num">02</span>
+              <h3>Офисы и кабинеты</h3>
+              <p>
+                Представительские кабинеты руководителей, переговорные комнаты и рабочие зоны
+                с выверенной акустикой, сценариями освещения и статусными натуральными материалами.
+              </p>
+              <span class="service-more">Подробнее &rarr;</span>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Новости дизайна и интерьеров (популярные СМИ) -->
-    <section class="section" id="news">
+    <!-- 6. Новости дизайна и интерьеров (популярные СМИ с точными датами) -->
+    <section class="section-block" id="news">
       <div class="container">
         <div class="section-head">
           <div>
             <p class="eyebrow">Мировые и российские СМИ</p>
-            <h2>Новости дизайна и интерьеров</h2>
+            <h2 class="section-title">Новости дизайна и интерьеров</h2>
           </div>
           <div class="filter-tabs" role="tablist" aria-label="Фильтр новостей">
             <button class="filter-btn active" data-news-filter="all" type="button">Все СМИ</button>
@@ -157,81 +229,77 @@
           </div>
         </div>
 
-        <div class="news-grid" id="newsGrid"></div>
-      </div>
-    </section>
-
-    <!-- Контакты -->
-    <section class="section" id="contacts">
-      <div class="container">
-        <div class="contacts-card">
-          <div class="contacts-info">
-            <p class="eyebrow">Связаться со студией</p>
-            <h2>Дизайн студия «Светлый Дом»</h2>
-            <p class="contacts-person">Гусева Светлана</p>
-            <p class="contacts-desc">
-              Обсудить будущий дизайн-проект жилого интерьера или офисного пространства можно на личной консультации или онлайн.
-            </p>
-            <ul class="contact-details">
-              <li>
-                <span class="detail-label">Телефон</span>
-                <span class="detail-value"><a href="tel:+79222092228">+7 922 209 22 28</a></span>
-              </li>
-              <li>
-                <span class="detail-label">E-mail</span>
-                <span class="detail-value"><a href="mailto:svetldom@yandex.ru">svetldom@yandex.ru</a></span>
-              </li>
-              <li>
-                <span class="detail-label">Формат работы</span>
-                <span class="detail-value">По предварительной записи</span>
-              </li>
-            </ul>
-          </div>
-
-          <form class="contact-form" id="contactForm" novalidate>
-            <h3>Заявка на консультацию</h3>
-            <div class="field">
-              <label for="contactName">Имя *</label>
-              <input type="text" id="contactName" placeholder="Как к вам обращаться" required />
-            </div>
-            <div class="field">
-              <label for="contactPhone">Телефон или мессенджер *</label>
-              <input type="text" id="contactPhone" placeholder="+7 ..." required />
-            </div>
-            <div class="field">
-              <label for="contactMessage">Комментарий</label>
-              <textarea id="contactMessage" rows="3" placeholder="Кратко расскажите о вашем объекте и задачах"></textarea>
-            </div>
-            <p class="form-status" id="contactStatus" role="status"></p>
-            <button type="submit" class="btn btn-primary btn-full">Отправить заявку</button>
-          </form>
+        <div class="media-strip" aria-hidden="true">
+          <span>DEZEEN</span>
+          <span>PARIS &amp; MILAN DESIGN WEEK</span>
+          <span>ИНТЕРЬЕР+ДИЗАЙН</span>
+          <span>INMYROOM</span>
         </div>
+
+        <div class="news-grid" id="newsGrid"></div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <strong>Дизайн студия «Светлый Дом»</strong> — Гусева Светлана
+  <!-- 7. Контрастный чёрный футер в стиле fedorova.ru -->
+  <footer class="page-footer" id="contacts">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-contacts">
+          <p class="footer-eyebrow">Связаться со студией</p>
+          <div class="footer-cols">
+            <div class="footer-col">
+              <span class="footer-label">Телефон</span>
+              <a href="tel:+79222092228" class="footer-value">+7 922 209 22 28</a>
+              <span class="footer-label footer-label--gap">E-mail</span>
+              <a href="mailto:svetldom@yandex.ru" class="footer-value">svetldom@yandex.ru</a>
+            </div>
+            <div class="footer-col">
+              <span class="footer-label">Руководитель</span>
+              <span class="footer-value">Гусева Светлана</span>
+              <span class="footer-label footer-label--gap">Формат работы</span>
+              <span class="footer-value">По предварительной записи</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="footer-form" id="contactForm" novalidate>
+          <p class="footer-eyebrow">Заявка на консультацию</p>
+          <div class="footer-fields">
+            <input type="text" id="contactName" placeholder="Ваше имя *" required />
+            <input type="text" id="contactPhone" placeholder="Телефон или мессенджер *" required />
+            <textarea id="contactMessage" rows="2" placeholder="Комментарий по объекту"></textarea>
+          </div>
+          <p class="form-status" id="contactStatus" role="status"></p>
+          <button type="submit" class="btn-dark-outline">Отправить заявку &rarr;</button>
+        </form>
       </div>
-      <div class="footer-links">
-        <a href="#gallery">Галерея</a>
-        <a href="#design">Дизайн</a>
-        <a href="#news">Новости</a>
-        <a href="#contacts">Контакты</a>
+
+      <div class="footer-mid">
+        <nav class="footer-links" aria-label="Навигация в подвале">
+          <a href="#home">Главная</a>
+          <a href="#gallery">Галерея</a>
+          <a href="#design">Дизайн</a>
+          <a href="#news">Новости</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+        <div class="footer-copy">© 2026 Дизайн студия «Светлый Дом»</div>
       </div>
+
+      <div class="footer-wordmark" aria-hidden="true">СВЕТЛЫЙ ДОМ</div>
     </div>
   </footer>
 
-  <!-- Модальное окно проекта -->
+  <!-- Кнопка «Наверх» -->
+  <a href="#home" class="scroll-top-btn" id="scrollTopBtn" aria-label="К началу страницы" hidden>&uarr;</a>
+
+  <!-- Модальное окно проекта (без описаний) -->
   <div class="modal-backdrop" id="projectModal" hidden>
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <button class="modal-close" id="modalClose" type="button" aria-label="Закрыть окно">&times;</button>
       <div class="modal-header">
         <span class="modal-category" id="modalCategory"></span>
         <h2 id="modalTitle"></h2>
-        <p id="modalDescription"></p>
       </div>
       <div class="modal-gallery" id="modalGallery"></div>
     </div>
