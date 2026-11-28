@@ -39,7 +39,7 @@
     </div>
 
     <nav class="site-nav" id="siteNav" aria-label="Основная навигация">
-      <div class="container nav-inner">
+      <div class="header-wide nav-inner">
         <a href="#home" class="nav-link active">Главная</a>
         <a href="#gallery" class="nav-link">Галерея</a>
         <a href="#design" class="nav-link">Дизайн</a>
@@ -53,34 +53,26 @@
   <main>
     <!-- Главная -->
     <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <p class="eyebrow">Дизайн студия «Светлый Дом»</p>
-          <h1>Пространства, наполненные светом, гармонией и смыслом</h1>
-          <p class="hero-lead">
-            Создаём продуманные интерьеры для жизни и бизнеса — от камерной светлой неоклассики
-            до выразительных современных офисов и переговорных пространств.
-          </p>
-          <div class="hero-actions">
-            <a href="#gallery" class="btn btn-primary">Смотреть проекты</a>
-            <a href="#reviews" class="btn btn-outline">Оставить отзыв</a>
-          </div>
-        </div>
-
-        <div class="hero-showcase">
-          <div class="showcase-main">
-            <img
-              src="clipboard_2026-11-28_02-08%20(2).png"
-              alt="Светлая гостиная и столовая дизайн студии Светлый Дом"
-              loading="eager"
-            />
-          </div>
-          <div class="showcase-secondary">
-            <img
-              src="clipboard_2026-11-28_02-13.png"
-              alt="Современный представительский офис с зелёной зоной"
-              loading="eager"
-            />
+      <div class="header-wide">
+        <div class="hero-banner">
+          <img
+            class="hero-banner-img"
+            src="clipboard_2026-11-28_02-08%20(2).png"
+            alt="Светлый интерьер гостиной и столовой дизайн студии Светлый Дом"
+            loading="eager"
+          />
+          <div class="hero-banner-overlay" aria-hidden="true"></div>
+          <div class="hero-content">
+            <p class="eyebrow">Дизайн студия «Светлый Дом»</p>
+            <h1>Пространства, наполненные <em>светом</em>, гармонией и смыслом</h1>
+            <p class="hero-lead">
+              Создаём продуманные интерьеры для жизни и бизнеса — от камерной светлой неоклассики
+              до выразительных современных офисов и переговорных пространств.
+            </p>
+            <div class="hero-actions">
+              <a href="#gallery" class="btn btn-primary">Смотреть проекты <span aria-hidden="true">&rarr;</span></a>
+              <a href="#reviews" class="btn btn-outline">Оставить отзыв</a>
+            </div>
           </div>
         </div>
       </div>
@@ -253,7 +245,7 @@
             <ul class="contact-details">
               <li>
                 <span class="detail-label">Телефон</span>
-                <span class="detail-value">+7 (___) ___-__-__</span>
+                <span class="detail-value"><a href="tel:+79222092228">+7 922 209 22 28</a></span>
               </li>
               <li>
                 <span class="detail-label">E-mail</span>
