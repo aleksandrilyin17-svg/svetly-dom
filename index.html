@@ -44,7 +44,6 @@
         <a href="#gallery" class="nav-link">Галерея</a>
         <a href="#design" class="nav-link">Дизайн</a>
         <a href="#news" class="nav-link">Новости</a>
-        <a href="#reviews" class="nav-link">Отзывы</a>
         <a href="#contacts" class="nav-link">Контакты</a>
       </div>
     </nav>
@@ -71,7 +70,6 @@
             </p>
             <div class="hero-actions">
               <a href="#gallery" class="btn btn-primary">Смотреть проекты <span aria-hidden="true">&rarr;</span></a>
-              <a href="#reviews" class="btn btn-outline">Оставить отзыв</a>
             </div>
           </div>
         </div>
@@ -163,74 +161,6 @@
       </div>
     </section>
 
-    <!-- Отзывы -->
-    <section class="section section-tinted" id="reviews">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Обратная связь</p>
-            <h2>Отзывы клиентов</h2>
-          </div>
-          <span class="reviews-badge" id="reviewsCountBadge">Отзывов пока нет</span>
-        </div>
-
-        <div class="reviews-layout">
-          <div class="reviews-list-wrap">
-            <div class="reviews-empty" id="reviewsEmptyState">
-              <div class="empty-icon" aria-hidden="true">✦</div>
-              <h3>Здесь пока нет отзывов</h3>
-              <p>
-                Этот раздел открыт для ваших впечатлений. Если вы уже работали с дизайн студией
-                «Светлый Дом» и Светланой Гусевой, оставьте первый отзыв с помощью формы справа.
-              </p>
-            </div>
-            <div class="reviews-list" id="reviewsList"></div>
-          </div>
-
-          <form class="review-form" id="reviewForm" novalidate>
-            <h3>Оставить отзыв</h3>
-            <p class="form-hint">Ваш отзыв сразу появится на странице.</p>
-
-            <div class="field">
-              <label for="reviewAuthor">Ваше имя *</label>
-              <input type="text" id="reviewAuthor" name="author" placeholder="Например, Анна" required />
-            </div>
-
-            <div class="field">
-              <label for="reviewProject">Проект или тип помещения</label>
-              <input type="text" id="reviewProject" name="project" placeholder="Например, дизайн квартиры / офиса" />
-            </div>
-
-            <div class="field">
-              <label>Оценка *</label>
-              <div class="star-rating" id="starRating" role="radiogroup" aria-label="Оценка от 1 до 5">
-                <button type="button" class="star-btn active" data-value="5" aria-label="5 звёзд">★</button>
-                <button type="button" class="star-btn active" data-value="4" aria-label="4 звезды">★</button>
-                <button type="button" class="star-btn active" data-value="3" aria-label="3 звезды">★</button>
-                <button type="button" class="star-btn active" data-value="2" aria-label="2 звезды">★</button>
-                <button type="button" class="star-btn active" data-value="1" aria-label="1 звезда">★</button>
-              </div>
-              <input type="hidden" id="reviewRating" value="5" />
-            </div>
-
-            <div class="field">
-              <label for="reviewText">Текст отзыва *</label>
-              <textarea
-                id="reviewText"
-                name="text"
-                rows="4"
-                placeholder="Поделитесь впечатлениями о проекте, сроках и результате..."
-                required
-              ></textarea>
-            </div>
-
-            <p class="form-error" id="reviewError" role="alert"></p>
-            <button type="submit" class="btn btn-primary btn-full">Опубликовать отзыв</button>
-          </form>
-        </div>
-      </div>
-    </section>
-
     <!-- Контакты -->
     <section class="section" id="contacts">
       <div class="container">
@@ -289,7 +219,6 @@
         <a href="#gallery">Галерея</a>
         <a href="#design">Дизайн</a>
         <a href="#news">Новости</a>
-        <a href="#reviews">Отзывы</a>
         <a href="#contacts">Контакты</a>
       </div>
     </div>

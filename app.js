@@ -183,14 +183,9 @@ const SERVICES = {
   }
 };
 
-const STORAGE_KEY = 'svetly_dom_reviews_v1';
-
 const projectsGrid = document.getElementById('projectsGrid');
 const projectsSidebarList = document.getElementById('projectsSidebarList');
 const newsGrid = document.getElementById('newsGrid');
-const reviewsList = document.getElementById('reviewsList');
-const reviewsEmptyState = document.getElementById('reviewsEmptyState');
-const reviewsCountBadge = document.getElementById('reviewsCountBadge');
 
 const projectModal = document.getElementById('projectModal');
 const modalTitle = document.getElementById('modalTitle');
@@ -246,7 +241,6 @@ function renderProjects(filter = 'all') {
           <div class="project-body">
             <span class="project-tag">${escapeHtml(project.categoryLabel)}</span>
             <h3 class="project-title">${escapeHtml(project.title)}</h3>
-            <p class="project-summary">${escapeHtml(project.summary)}</p>
             <div class="project-thumbs">
               ${thumbs
                 .map(
@@ -280,7 +274,7 @@ function openProjectModal(projectId) {
   activeProjectPhotos = project.photos;
   modalCategory.textContent = project.categoryLabel;
   modalTitle.textContent = project.title;
-  modalDescription.textContent = project.summary;
+  modalDescription.textContent = '';
 
   modalGallery.innerHTML = project.photos
     .map(
@@ -383,60 +377,6 @@ function renderNews(group = 'all') {
     .join('');
 }
 
-/* Reviews (initially empty, user can leave & store reviews) */
-function loadReviews() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
-
-function saveReviews(items) {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-  } catch {
-    // ignore storage errors in restricted environments
-  }
-}
-
-function renderReviews() {
-  const reviews = loadReviews();
-  if (!reviews.length) {
-    reviewsEmptyState.hidden = false;
-    reviewsList.innerHTML = '';
-    reviewsCountBadge.textContent = 'Отзывов пока нет';
-    return;
-  }
-
-  reviewsEmptyState.hidden = true;
-  reviewsCountBadge.textContent = `Отзывов: ${reviews.length}`;
-
-  reviewsList.innerHTML = reviews
-    .map((rev) => {
-      const stars = '★'.repeat(rev.rating) + '☆'.repeat(5 - rev.rating);
-      return `
-        <article class="review-item">
-          <div class="review-top">
-            <div>
-              <div class="review-author">${escapeHtml(rev.author)}</div>
-              ${rev.project ? `<div class="review-project">${escapeHtml(rev.project)}</div>` : ''}
-            </div>
-            <div class="review-stars" aria-label="Оценка ${rev.rating} из 5">${stars}</div>
-          </div>
-          <p class="review-text">${escapeHtml(rev.text)}</p>
-          <div class="review-footer">
-            <span>${escapeHtml(rev.date)}</span>
-            <button class="review-delete" type="button" data-review-id="${escapeHtml(rev.id)}">Удалить</button>
-          </div>
-        </article>
-      `;
-    })
-    .join('');
-}
-
 /* Event Bindings */
 document.querySelectorAll('[data-filter]').forEach((btn) => {
   btn.addEventListener('click', () => {
@@ -536,74 +476,6 @@ serviceModalBody.addEventListener('click', (e) => {
   }
 });
 
-/* Star rating selector */
-const starRating = document.getElementById('starRating');
-const reviewRatingInput = document.getElementById('reviewRating');
-
-function updateStarUI(val) {
-  starRating.querySelectorAll('.star-btn').forEach((btn) => {
-    btn.classList.toggle('active', Number(btn.dataset.value) <= val);
-  });
-}
-
-starRating.addEventListener('click', (e) => {
-  const btn = e.target.closest('.star-btn');
-  if (!btn) return;
-  const val = Number(btn.dataset.value);
-  reviewRatingInput.value = String(val);
-  updateStarUI(val);
-});
-
-/* Review form submit */
-const reviewForm = document.getElementById('reviewForm');
-const reviewError = document.getElementById('reviewError');
-
-reviewForm.addEventListener('submit', (e) => {
-  e.preventDefault();
-  reviewError.textContent = '';
-
-  const author = document.getElementById('reviewAuthor').value.trim();
-  const project = document.getElementById('reviewProject').value.trim();
-  const text = document.getElementById('reviewText').value.trim();
-  const rating = Number(reviewRatingInput.value) || 5;
-
-  if (!author || !text) {
-    reviewError.textContent = 'Пожалуйста, укажите имя и текст отзыва.';
-    return;
-  }
-
-  const reviews = loadReviews();
-  const now = new Date().toLocaleDateString('ru-RU', {
-    day: '2-digit',
-    month: 'long',
-    year: 'numeric'
-  });
-
-  reviews.unshift({
-    id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-    author,
-    project,
-    rating,
-    text,
-    date: now
-  });
-
-  saveReviews(reviews);
-  renderReviews();
-  reviewForm.reset();
-  reviewRatingInput.value = '5';
-  updateStarUI(5);
-});
-
-reviewsList.addEventListener('click', (e) => {
-  const btn = e.target.closest('[data-review-id]');
-  if (!btn) return;
-  const id = btn.dataset.reviewId;
-  const updated = loadReviews().filter((r) => r.id !== id);
-  saveReviews(updated);
-  renderReviews();
-});
-
 /* Contact form */
 const contactForm = document.getElementById('contactForm');
 const contactStatus = document.getElementById('contactStatus');
@@ -643,4 +515,3 @@ siteNav.querySelectorAll('.nav-link').forEach((link) => {
 /* Initial render */
 renderProjects('all');
 renderNews('all');
-renderReviews();
